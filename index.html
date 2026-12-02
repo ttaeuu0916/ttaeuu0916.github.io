@@ -6,198 +6,34 @@
 <title>지원자 보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
-<style>
-/* VOICE: 매일 쓰는 채용 업무 도구, 다정하지만 군더더기 없이
-   IDEA: 면접 보기 전 책상 위에 펼쳐 둔 지원자 카드 묶음
-   PICTURE: 카드 목록 자체가 그림, 위쪽 색 띠로 진행상태를 한눈에
-   COLOUR and TYPE: 크림 종이 바탕, 남색 머리띠, 토마토 주황·노랑 포인트 / 주아 + 고운돋움
-   LAYOUT: 머리띠(기간·브랜드·검색) → 숫자 6칸 → 카드 격자, 600px 아래는 한 줄 */
-*{box-sizing:border-box;min-width:0}
-:root{color-scheme:light}
-body{margin:0;font-family:"Gowun Dodum","Malgun Gothic",sans-serif;background:#FBF6EC;color:#2B2A33;font-size:15px;overflow-x:clip}
-header{position:sticky;top:0;z-index:5;background:#23395B;color:#FFF8EA;padding:12px 12px 9px;border-bottom:3px solid #E8634A}
-h1{font-family:"Jua",sans-serif;font-weight:400;font-size:22px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-h1 small{font-family:"Gowun Dodum",sans-serif;font-size:12px;opacity:.8;text-align:right}
-.bar{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
-.bar::-webkit-scrollbar{display:none}
-.chip{flex:none;font-family:"Jua",sans-serif;border:1.5px solid rgba(255,248,234,.45);background:transparent;color:#FFF8EA;border-radius:999px;padding:6px 13px;font-size:14px;cursor:pointer;min-height:36px}
-.chip.on{background:#FFD36E;color:#23395B;border-color:#FFD36E}
-.tools{display:flex;gap:6px;margin-top:7px}
-.tools input,.tools select{flex:1;border:0;border-radius:10px;padding:9px 10px;font-size:16px;font-family:inherit;background:#FFF8EA;color:#2B2A33;min-height:44px}
-.tools button{border:0;border-radius:10px;padding:0 14px;background:#E8634A;color:#fff;font-family:"Jua",sans-serif;font-size:17px;min-height:44px;cursor:pointer}
-.note{margin:10px 12px 0;padding:10px 12px;border-radius:12px;background:#FFF1EC;border:1.5px solid #F4C7B9;color:#8F2F1E;font-size:14px;display:none}
-.note button{margin-left:6px;border:0;border-radius:8px;padding:6px 10px;background:#E8634A;color:#fff;font-family:"Jua",sans-serif;cursor:pointer}
-.sum{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;padding:12px 12px 4px}
-.sum div{background:#fff;border-radius:14px;padding:8px 2px;text-align:center;cursor:pointer;border:1.5px solid #EADFCB}
-.sum div.on{border-color:#E8634A;background:#FFF1EC}
-.sum b{display:block;font-family:"Jua",sans-serif;font-weight:400;font-size:23px;color:#23395B}
-.sum span{font-size:13px;color:#7A705F}
-.list{padding:8px 12px 40px;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
-.card{background:#fff;border-radius:16px;padding:12px;border:1.5px solid #EADFCB;border-top:6px solid #D9CFBD}
-.card.s-미컨택{border-top-color:#E8634A}.card.s-면접예정{border-top-color:#F0B93A}.card.s-예비인원{border-top-color:#6FA8DC}.card.s-입사{border-top-color:#7FA650}.card.s-컨택예정,.card.s-문자남김{border-top-color:#B79CD9}
-.top{display:flex;gap:10px}
-.ph{width:56px;height:68px;border-radius:12px;object-fit:cover;background:#F3EBDC;flex:none;display:flex;align-items:center;justify-content:center;font-family:"Jua",sans-serif;color:#23395B;font-size:22px}
-.nm{font-family:"Jua",sans-serif;font-size:20px;color:#23395B}
-.meta{color:#7A705F;font-size:13px;margin-top:2px}
-.fit{display:inline-block;font-family:"Jua",sans-serif;border-radius:8px;padding:1px 8px;font-size:13px;margin-left:5px;vertical-align:2px}
-.fit.강추{background:#FCE1DA;color:#C2412B}.fit.추천{background:#FFF1C9;color:#8A6A00}
-.car{margin:9px 0 4px;font-size:14px;white-space:pre-line;line-height:1.5}
-.more{color:#C2412B;font-size:13px;cursor:pointer;background:none;border:0;padding:4px 0;font-family:inherit}
-.warn{color:#C2412B;font-size:13px;margin-top:2px}
-.tel{font-family:"Jua",sans-serif;font-size:17px;color:#23395B;margin-top:8px;letter-spacing:.5px}
-.btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-.btns a,.btns button{flex:1;min-width:64px;min-height:40px;display:flex;align-items:center;justify-content:center;text-decoration:none;border:1.5px solid #EADFCB;background:#FFFCF6;color:#2B2A33;border-radius:10px;padding:6px 4px;font-size:14px;font-family:"Jua",sans-serif;cursor:pointer}
-.btns .call{background:#23395B;color:#FFF8EA;border-color:#23395B}
-.row2{display:flex;gap:6px;margin-top:9px}
-.row2 select{flex:none;width:124px;border:1.5px solid #EADFCB;border-radius:10px;padding:6px;font-size:16px;background:#FFFCF6;font-family:inherit;min-height:44px}
-.row2 textarea{flex:1;border:1.5px solid #EADFCB;border-radius:10px;padding:8px;font-size:16px;resize:vertical;min-height:44px;font-family:inherit;background:#FFFCF6}
-.q{background:#FFF8EA;border:1.5px dashed #EADFCB;border-radius:10px;padding:9px;margin-top:9px;font-size:13.5px;white-space:pre-line;display:none;line-height:1.55}
-.saved{font-size:12px;color:#5E8A35;min-height:16px;text-align:right;margin-top:3px}
-.saved.err{color:#C2412B}
-.empty{text-align:center;color:#A2978A;padding:40px 0;font-family:"Jua",sans-serif;font-size:17px}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#23395B;color:#FFF8EA;padding:9px 16px;border-radius:999px;font-size:14px;display:none;z-index:9}
-:focus-visible{outline:3px solid #FFD36E;outline-offset:2px}
-@media (max-width:600px){.sum{grid-template-columns:repeat(3,minmax(0,1fr))}}
-</style></head><body>
-<header>
-  <h1>지원자 보드 <small id="upd">불러오는 중…</small></h1>
-  <div class="bar" id="periods"></div>
-  <div class="bar" id="brands" style="margin-top:4px"></div>
-  <div class="tools"><input id="q" placeholder="이름·연락처 검색" aria-label="검색"><select id="st" aria-label="진행상태"></select><button id="rf" aria-label="새로고침">↻</button></div>
-</header>
-<div class="note" id="note"></div>
-<div class="sum" id="sum"></div>
-<div class="list" id="list"><div class="empty">불러오는 중…</div></div>
-<div id="toast"></div>
+<style>body{margin:0;background:#FBF6EC;color:#2B2A33;font-family:"Gowun Dodum","Malgun Gothic",sans-serif}#boot{padding:60px 20px;text-align:center;color:#7A705F;font-size:16px}#boot input{font-size:16px;padding:10px;border-radius:10px;border:1.5px solid #EADFCB;width:min(320px,90%)}#boot button{margin-top:10px;border:0;border-radius:10px;padding:10px 18px;background:#23395B;color:#FFF8EA;font-size:16px;cursor:pointer}</style>
+</head><body><div id="boot">지원자 보드 불러오는 중…</div>
 <script>
-{
-const API = "https://script.google.com/macros/s/AKfycbwO40WzTpWlMi1WLcrptuMcJ4PH_q0rboXBcz5zefgmGPu_ytNQ-Zi78eQHxDTg44I/exec";
-const STATUS = ["미컨택","컨택예정","문자남김","면접예정","예비인원","입사","미채용","지원포기","타 브랜드 추천"];
-const PERIODS = [["오늘",0],["3일",3],["7일",7],["30일",30],["전체",-1]];
-let KEY = "", DATA = [], period = 7, brand = "전체", fitOnly = "", stF = "", busy = false;
-
-const $ = id => document.getElementById(id);
-const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
-const digits = s => String(s || "").replace(/[^0-9]/g, "");
-function toast(t){ const e = $("toast"); e.textContent = t; e.style.display = "block"; clearTimeout(e._t); e._t = setTimeout(() => e.style.display = "none", 1800); }
-function note(msg){ const n = $("note"); n.textContent = msg || ""; n.style.display = msg ? "block" : "none"; }
-
-// 열쇠: 주소 끝 #k=... 에서 읽고, 이 휴대폰/PC에 기억해 둠 (열쇠는 페이지 파일 안에 없음)
-function readKey(){
-  const m = location.hash.match(/k=([A-Za-z0-9]+)/);
-  let k = m ? m[1] : "";
+/* 화면과 기능은 구글 쪽에서 받아 옴. 이 파일에는 열쇠가 없음 (열쇠는 주소 끝 #k=... 로 한 번 넣으면 기기에 기억) */
+(function(){
+  var API = "https://script.google.com/macros/s/AKfycbwO40WzTpWlMi1WLcrptuMcJ4PH_q0rboXBcz5zefgmGPu_ytNQ-Zi78eQHxDTg44I/exec";
+  var boot = document.getElementById("boot");
+  var m = location.hash.match(/k=([A-Za-z0-9]+)/), k = m ? m[1] : "";
   try { if (k) localStorage.setItem("board_k", k); else k = localStorage.getItem("board_k") || ""; } catch (e) {}
-  return k;
-}
-function askKey(msg){
-  $("list").innerHTML = '<div class="empty">' + esc(msg) + '<br><br><input id="kin" placeholder="열쇠 붙여넣기" style="font-size:16px;padding:10px;border-radius:10px;border:1.5px solid #EADFCB;width:min(320px,90%)"> <button id="kok" class="chip on" style="margin-top:8px">열기</button></div>';
-  $("kok").onclick = () => { const v = ($("kin").value.match(/k=([A-Za-z0-9]+)/) || [0, $("kin").value.trim()])[1]; if (!v) return; KEY = v; try { localStorage.setItem("board_k", v); } catch (e) {} load(); };
-}
-
-function api(params){
-  const q = new URLSearchParams(Object.assign({ k: KEY }, params));
-  return fetch(API + "?" + q.toString(), { credentials: "omit", cache: "no-store" }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
-}
-
-function load(){
-  if (!KEY) { askKey("이 페이지를 열려면 열쇠가 필요해요."); return; }
-  if (busy) return; busy = true; $("upd").textContent = "불러오는 중…";
-  api({ api: "data" }).then(res => {
-    busy = false;
-    if (!res.ok) { if (res.error === "key") { try { localStorage.removeItem("board_k"); } catch (e) {} KEY = ""; askKey("열쇠가 맞지 않아요. 다시 넣어 주세요."); } else note("불러오기 실패: " + res.error); return; }
-    note("");
-    DATA = (res.rows || []).filter(r => String(r.name || "").trim()).reverse().map(r => Object.assign(r, { dt: r.iso ? new Date(r.iso + "T00:00:00") : null }));
-    const t = new Date(res.now || Date.now());
-    $("upd").textContent = t.getHours() + ":" + String(t.getMinutes()).padStart(2, "0") + " 기준 · " + DATA.length + "명";
-    render();
-  }).catch(err => { busy = false; $("upd").textContent = "불러오기 실패"; note("인터넷 연결을 확인하고 ↻를 눌러 주세요. (" + err.message + ")"); });
-}
-
-function dayDiff(dt){ if (!dt) return 9999; const t = new Date(); t.setHours(0,0,0,0); return Math.round((t - dt) / 86400000); }
-
-function render(){
-  $("periods").innerHTML = PERIODS.map(p => '<button class="chip' + (p[1] === period ? " on" : "") + '" data-p="' + p[1] + '">' + p[0] + '</button>').join("");
-  const base = DATA.filter(r => period < 0 || (dayDiff(r.dt) >= 0 && dayDiff(r.dt) <= period));
-  const brands = ["전체"]; base.forEach(r => { if (r.brand && !brands.includes(r.brand)) brands.push(r.brand); });
-  if (!brands.includes(brand)) brand = "전체";
-  $("brands").innerHTML = brands.map(b => {
-    const c = b === "전체" ? base.length : base.filter(r => r.brand === b).length;
-    return '<button class="chip' + (b === brand ? " on" : "") + '" data-b="' + esc(b) + '">' + esc(b) + ' ' + c + '</button>';
-  }).join("");
-  const inB = base.filter(r => brand === "전체" || r.brand === brand);
-  const cnt = f => inB.filter(f).length;
-  const sums = [["전체", inB.length, ""], ["미컨택", cnt(r => r.status === "미컨택"), "s:미컨택"], ["강추", cnt(r => r.fit === "강추"), "f:강추"],
-    ["추천", cnt(r => r.fit === "추천"), "f:추천"], ["면접예정", cnt(r => r.status === "면접예정"), "s:면접예정"], ["입사", cnt(r => r.status === "입사"), "s:입사"]];
-  const cur = fitOnly ? "f:" + fitOnly : (stF ? "s:" + stF : "");
-  $("sum").innerHTML = sums.map(s => '<div role="button" tabindex="0" data-k="' + s[2] + '" class="' + (s[2] === cur ? "on" : "") + '"><b>' + s[1] + '</b><span>' + s[0] + '</span></div>').join("");
-  const q = $("q").value.trim(), qd = digits(q);
-  const rows = inB.filter(r => (!fitOnly || r.fit === fitOnly) && (!stF || r.status === stF) &&
-    (!q || String(r.name).includes(q) || (qd.length >= 3 && digits(r.phone).includes(qd))));
-  $("list").innerHTML = rows.length ? rows.map(card).join("") : '<div class="empty">해당하는 지원자가 없어요</div>';
-}
-
-function card(r){
-  const lines = String(r.career || "").split("\n").filter(Boolean);
-  const tel = digits(r.phone);
-  const ini = esc(String(r.name).slice(0, 1));
-  const photo = /^https:\/\//.test(r.photo || "") ? '<img class="ph" src="' + esc(r.photo) + '" alt="" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'ph\',textContent:this.dataset.i}))" data-i="' + ini + '">' : '<div class="ph">' + ini + '</div>';
-  const link = /^https:\/\//.test(r.link || "") ? r.link : "";
-  const opts = ['<option value=""></option>'].concat(STATUS.map(s => '<option' + (s === r.status ? " selected" : "") + '>' + esc(s) + '</option>')).join("");
-  return '<div class="card s-' + esc(r.status) + '" data-row="' + esc(r.row) + '">' +
-    '<div class="top">' + photo + '<div style="flex:1">' +
-      '<div class="nm">' + esc(r.name) + (r.fit ? '<span class="fit ' + esc(r.fit) + '">' + esc(r.fit) + '</span>' : "") + '</div>' +
-      '<div class="meta">' + esc([r.gender, r.birth].filter(Boolean).join(" · ")) + '</div>' +
-      '<div class="meta">' + esc([r.brand + (r.branch ? " " + r.branch : ""), r.date, r.site].filter(Boolean).join(" · ")) + '</div>' +
-      '<div class="meta">' + esc(r.addr) + '</div>' +
-      (r.note ? '<div class="warn">' + esc(r.note) + '</div>' : "") +
-    '</div></div>' +
-    (lines.length ? '<div class="car" data-full="' + esc(lines.join("\n")) + '">' + esc(lines.slice(0, 3).join("\n")) + '</div>' +
-      (lines.length > 3 ? '<button class="more" data-act="more">경력 ' + lines.length + '개 모두 보기</button>' : "") : '<div class="car" style="color:#A2978A">경력 없음</div>') +
-    '<div class="btns">' +
-      (tel.length >= 9 ? '<a class="call" href="tel:' + tel + '">전화</a><a href="sms:' + tel + '">문자</a><button data-act="copy" data-v="' + esc(r.phone) + '">번호복사</button>' : '<button disabled>' + esc(r.phone || "번호 없음") + '</button>') +
-      (link ? '<a href="' + esc(link) + '" target="_blank" rel="noopener">이력서</a>' : "") +
-      (r.fitNote ? '<button data-act="q">면접질문</button>' : "") +
-    '</div>' +
-    (r.fitNote ? '<div class="q">' + esc(r.fitNote) + '</div>' : "") +
-    '<div class="row2"><select data-act="status" aria-label="진행상태">' + opts + '</select><textarea data-act="memo" rows="1" placeholder="컨택 내용 메모" aria-label="메모">' + esc(r.memo) + '</textarea></div>' +
-    '<div class="saved"></div></div>';
-}
-
-function save(el, field, value){
-  const c = el.closest(".card"); const row = +c.dataset.row;
-  const r = DATA.find(x => +x.row === row); if (!r) return;
-  const s = c.querySelector(".saved"); s.className = "saved"; s.textContent = "저장 중…";
-  api({ api: "save", row: row, name: r.name, field: field, value: value }).then(res => {
-    if (res && res.ok) { s.textContent = "시트에 저장됨"; r[field] = value; if (field === "status") c.className = "card s-" + value; }
-    else { s.className = "saved err"; s.textContent = (res && (res.msg || res.error)) || "저장 실패"; }
-  }).catch(() => { s.className = "saved err"; s.textContent = "저장됐는지 확실하지 않아요. ↻ 눌러 확인해 주세요."; });
-}
-
-document.addEventListener("click", e => {
-  const t = e.target.closest("[data-p],[data-b],.sum div,[data-act]"); if (!t) return;
-  if (t.dataset.p !== undefined) { period = +t.dataset.p; render(); return; }
-  if (t.dataset.b !== undefined) { brand = t.dataset.b; render(); return; }
-  if (t.matches(".sum div")) { const k = t.dataset.k; fitOnly = ""; stF = "";
-    if (k.startsWith("f:")) fitOnly = k.slice(2); else if (k.startsWith("s:")) stF = k.slice(2);
-    $("st").value = stF; render(); return; }
-  const a = t.dataset.act;
-  if (a === "copy") { const v = t.dataset.v; Promise.resolve().then(() => navigator.clipboard.writeText(v)).then(() => toast("복사했어요 " + v), () => toast("길게 눌러 번호를 복사해 주세요")); }
-  else if (a === "more") { const car = t.previousElementSibling; car.textContent = car.dataset.full; t.remove(); }
-  else if (a === "q") { const qq = t.closest(".card").querySelector(".q"); qq.style.display = qq.style.display === "block" ? "none" : "block"; }
-});
-document.addEventListener("change", e => {
-  const t = e.target;
-  if (t.dataset.act === "status") save(t, "status", t.value);
-  else if (t.dataset.act === "memo") save(t, "memo", t.value);
-  else if (t.id === "st") { stF = t.value; fitOnly = ""; render(); }
-});
-document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches(".sum div")) e.target.click(); });
-$("q").addEventListener("input", render);
-$("st").innerHTML = '<option value="">상태 전체</option>' + STATUS.map(s => "<option>" + s + "</option>").join("");
-$("rf").addEventListener("click", load);
-// 3분마다 새로고침 (메모 쓰는 중에는 건너뜀)
-setInterval(() => { const a = document.activeElement; if (a && /TEXTAREA|SELECT|INPUT/.test(a.tagName)) return; if (KEY && !document.hidden) load(); }, 180000);
-KEY = readKey();
-load();
-}
+  function ask(msg){
+    boot.innerHTML = "";
+    var p = document.createElement("div"); p.textContent = msg; boot.appendChild(p);
+    var i = document.createElement("input"); i.placeholder = "열쇠 붙여넣기"; boot.appendChild(document.createElement("br")); boot.appendChild(i);
+    var b = document.createElement("button"); b.textContent = "열기"; boot.appendChild(document.createElement("br")); boot.appendChild(b);
+    b.onclick = function(){ var v = (i.value.match(/k=([A-Za-z0-9]+)/) || [0, i.value.trim()])[1]; if (!v) return; k = v; try { localStorage.setItem("board_k", v); } catch (e) {} go(); };
+  }
+  function go(){
+    if (!k) return ask("이 페이지를 열려면 열쇠가 필요해요.");
+    boot.textContent = "지원자 보드 불러오는 중…";
+    fetch(API + "?api=app&k=" + encodeURIComponent(k), { credentials: "omit", cache: "no-store" })
+      .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+      .then(function(t){
+        if (t.charAt(0) === "{") { var j = JSON.parse(t); if (j.error === "key") { try { localStorage.removeItem("board_k"); } catch (e) {} k = ""; return ask("열쇠가 맞지 않아요. 다시 넣어 주세요."); } throw new Error(j.error || "응답 오류"); }
+        window.BOARD_API = API; window.BOARD_KEY = k;
+        var s = document.createElement("script"); s.textContent = t; document.body.appendChild(s);
+      })
+      .catch(function(e){ boot.textContent = "불러오기 실패: " + e.message + " — 인터넷을 확인하고 새로고침해 주세요."; });
+  }
+  go();
+})();
 </script></body></html>
